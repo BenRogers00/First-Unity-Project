@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public float thrustForce = 1f;
+    public GameObject booster;
     Rigidbody2D rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,12 +19,25 @@ public class PlayerMovement : MonoBehaviour
         if(Mouse.current.leftButton.isPressed)
         {
             Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
-            Debug.Log("Mouse position: " + mousePosition);
+        //    Debug.Log("Mouse position: " + mousePosition);
 
             Vector2 direction = (mousePosition - transform.position).normalized;
             transform.up = direction;
 
             rb.AddForce(direction * thrustForce);
         }
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            booster.SetActive(true);
+        }
+        else if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            booster.SetActive(false);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Destroy(gameObject);
     }
 }
