@@ -14,7 +14,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if(Mouse.current.leftButton.isPressed)
         {
-            Debug.Log("Mouse pressed");
+            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
+            Debug.Log("Mouse position: " + mousePosition);
+
+            Vector2 direction = mousePosition - transform.position;
+            transform.up = direction;
         }
     }
 }
