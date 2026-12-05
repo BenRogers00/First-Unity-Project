@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
-    float minSize = 0.5f;
-    float maxSize = 2.0f;
-    float minSpeed = 50f;
-    float maxSpeed = 150f;
+    public float minSize = 0.5f;
+    public float maxSize = 2.0f;
+    public float minSpeed = 50f;
+    public float maxSpeed = 150f;
 
     Rigidbody2D rb;
 

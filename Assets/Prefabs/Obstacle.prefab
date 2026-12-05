@@ -187,3 +187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f857fb0dfa7c3944b3b8868e52453a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  minSize: 0.5
+  maxSize: 2
+  minSpeed: 50
+  maxSpeed: 150
