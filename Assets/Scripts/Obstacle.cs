@@ -17,8 +17,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
         transform.localScale = new Vector3(randomSize, randomSize, 1);
 
         float randomSpeed = Random.Range(minSpeed, maxSpeed);
+        Vector2 randomDirection = Random.insideUnitCircle;
         rb = GetComponent<Rigidbody2D>();
-        rb.AddForce(Vector2.right * randomSpeed);
+        rb.AddForce(randomDirection * randomSpeed);
 
     }
 
