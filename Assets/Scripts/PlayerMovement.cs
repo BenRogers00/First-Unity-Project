@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     public float scoreMultiplier = 10f;
     public UIDocument uiDocument;
     private Label scoreText;
+    public GameObject explosionEffect;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        Instantiate(explosionEffect, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 }
